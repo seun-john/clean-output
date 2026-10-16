@@ -570,6 +570,23 @@ def _downgrade(confidence: str, steps: int = 1) -> str:
     return order[min(order.index(confidence) + steps, len(order) - 1)]
 
 
+def _view_line(view_name: str, view_text: str, m: re.Match, text: str,
+               idx: LineIndex) -> int:
+    """Original-file line of a match found in a derived view, or 0 if unknown.
+
+    Every view except `reversed` rewrites characters within a line and never
+    adds or removes a line break, so the Nth line of the view is the Nth line
+    of the file. `reversed` runs the whole text backwards, so the match maps
+    to the mirrored offset. If the line-break count changed anyway, say so
+    with 0 instead of guessing.
+    """
+    if view_name == "reversed":
+        return idx.line_of(max(0, len(text) - m.end()))
+    if view_text.count("\n") != text.count("\n"):
+        return 0
+    return view_text.count("\n", 0, m.start()) + 1
+
+
 def check_patterns(text: str, source: str, idx: LineIndex,
                    spans: Spans) -> list[Finding]:
     """Patterns over the raw text, plus derived views. A hit that appears only
@@ -610,14 +627,15 @@ def check_patterns(text: str, source: str, idx: LineIndex,
             m = regex.search(view_text)
             if not m:
                 continue
-            # Offsets in a derived view do not map back to the original text,
-            # so report no line rather than a wrong one. line=0 formats as the
-            # bare source, and start=-1 keeps it out of span merging.
+            # Character offsets in a derived view do not map back to the
+            # original text, but line numbers do (see _view_line). start=-1
+            # keeps the finding out of span merging.
             findings.append(Finding(
-                source, 0, STRONG, FAMILY_IMPACT[family], family,
+                source, _view_line(view_name, view_text, m, text, idx),
+                STRONG, FAMILY_IMPACT[family], family,
                 f"{note} (only visible after {view_name} normalisation "
-                f"-- text appears deliberately obfuscated; position is relative "
-                f"to the {view_name} view, not the original file)",
+                f"-- text appears deliberately obfuscated; the line number "
+                f"refers to the original file)",
                 _excerpt(view_text, m.start(), m.end()),
                 view=view_name, start=-1, end=-1, signals=[note],
             ))
