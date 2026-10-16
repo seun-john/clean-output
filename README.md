@@ -170,7 +170,7 @@ Exit codes: `0` clean **and** fully covered, `1` findings, `2` incomplete
 coverage — a target was missing, unreadable, or in a format the scanner cannot
 decode. **A run that could not read everything it was pointed at never exits 0**,
 so a CI gate cannot pass by scanning nothing. The JSON carries the same fact as
-`coverage_complete`.
+`coverage_complete`. The JSON also has the shared `coverage` block (`files`, with `decided` meaning scanned) and the text report ends with a line such as `Coverage: scanned 40 of 42 files; 2 could not be scanned (needs_extraction 1, binary_file 1)`. Undecided files are named by reason: `too_large`, `binary_file`, `needs_extraction`, `symlink_not_followed`, `unreadable`. There is no `--min-coverage` option because any file that could not be scanned already makes the exit code 2, which is stricter. The `notes` say the scan is pattern matching only.
 
 Symlinks are not followed by default; a linked directory can loop, or point
 outside the tree you named. `--follow-symlinks` opts in, with loop detection.

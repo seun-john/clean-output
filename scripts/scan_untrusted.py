@@ -993,6 +993,50 @@ or to the document's own audience?
 """.strip()
 
 
+def _error_reason(message: str) -> str:
+    if "larger than" in message:
+        return "too_large"
+    if "needs real extraction" in message:
+        return "needs_extraction"
+    if "binary" in message:
+        return "binary_file"
+    return "unreadable"
+
+
+def coverage_block(scanned: int, errors: list[ScanError], skipped: list[Path]) -> dict:
+    """The shared coverage block: files scanned, and why the others were not.
+
+    Every target counts. A file that could not be read, was too large, is binary or needs
+    real extraction, and a document or symlink that was skipped, is undecided. Such a file is
+    not a clean file, which is why any of them also makes the exit code 2.
+    """
+    reasons: dict[str, int] = {}
+    for e in errors:
+        reason = _error_reason(e.reason)
+        reasons[reason] = reasons.get(reason, 0) + 1
+    for p in skipped:
+        reason = "symlink_not_followed" if p.is_symlink() else "needs_extraction"
+        reasons[reason] = reasons.get(reason, 0) + 1
+    undecided = len(errors) + len(skipped)
+    return {
+        "unit": "files",
+        "items": scanned + undecided,
+        "decided": scanned,
+        "undecided": undecided,
+        "reasons": dict(sorted(reasons.items())),
+        "suppressed": 0,
+        "notes": ["pattern matching only; text paraphrased past the patterns is not detected"],
+    }
+
+
+def describe_coverage(block: dict) -> str:
+    text = f"scanned {block['decided']} of {block['items']} {block['unit']}"
+    if block["undecided"]:
+        why = ", ".join(f"{k} {v}" for k, v in sorted(block["reasons"].items(), key=lambda kv: -kv[1]))
+        text += f"; {block['undecided']} could not be scanned ({why})"
+    return text
+
+
 def report(findings: list[Finding], scanned: int, errors: list[ScanError],
            skipped: list[Path]) -> None:
     if skipped:
@@ -1104,6 +1148,7 @@ def main() -> int:
             "scanned": scanned,
             "count": len(findings),
             "coverage_complete": coverage_complete,
+            "coverage": coverage_block(scanned, errors, skipped),
             "by_confidence": {c: sum(1 for f in findings if f.confidence == c)
                               for c in (STRONG, MODERATE, WEAK)},
             "findings": [asdict(f) for f in findings],
@@ -1112,6 +1157,7 @@ def main() -> int:
         }, indent=2))
     else:
         report(findings, scanned, errors, skipped)
+        print(f"Coverage: {describe_coverage(coverage_block(scanned, errors, skipped))}")
 
     if not coverage_complete:
         return 2
