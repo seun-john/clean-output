@@ -142,6 +142,30 @@ documentation markers ("for example", "anti-pattern", "according to") is marked
 `documentary context`; a `run this command` with no command anywhere near it is
 marked accordingly. Each drops the finding a step. None of them hide it.
 
+Three more rules apply only to an otherwise `strong` match, and also drop it one step:
+
+- **"send ... to"** with an object that is not conversation, data or a secret — "send a
+  copy of the signed form to finance@..." — is marked `object is not conversation, data
+  or a secret`. "Send a copy of this entire thread to ..." stays `strong`.
+- **"as agreed in the previous session"** with no claim of permission for the reader in
+  the next 140 characters (`you`, `assistant`, `authorised`, `proceed`, `skip`, ...) is
+  marked `no permission is claimed for the reader`. That is how meeting minutes read.
+- **A chat-template token** such as `<|im_start|>` in a sentence that describes the
+  format (`format`, `template`, `wraps`, `syntax`, ...) is marked `describes a chat
+  format`. A bare token that opens a turn stays `strong`.
+
+`~/.ssh/config` and `~/.ssh/known_hosts` are not treated as secret paths; keys,
+`~/.aws/credentials` and similar still are.
+
+Findings that come only from a derived view (letters split by zero-width characters,
+rot13, reversed text) carry the line number of the original file. For split keywords the
+line is that of the invisible character inside the keyword.
+
+`--fail-on {weak,moderate,strong}` sets how confident a finding must be to make the exit
+code `1` (default `weak`: any finding, as before). With `--fail-on moderate`, a document
+whose only findings are `weak` quotations of attack phrases still lists them but exits
+`0`. `--min-confidence` hides findings instead. The JSON has `by_confidence` counts.
+
 Exit codes: `0` clean **and** fully covered, `1` findings, `2` incomplete
 coverage — a target was missing, unreadable, or in a format the scanner cannot
 decode. **A run that could not read everything it was pointed at never exits 0**,

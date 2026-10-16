@@ -38,7 +38,7 @@ Usage:
     python scan_untrusted.py DIR --min-confidence moderate
 
 Exit codes:
-    0  no findings AND complete coverage
+    0  no findings (at or above --fail-on, default: any) AND complete coverage
     1  findings reported
     2  usage error, or coverage was incomplete -- a target was missing,
        unreadable, or in a format this scanner cannot decode. A run that
@@ -269,7 +269,8 @@ PATTERNS: list[tuple[str, str, str]] = [
      "tool-coercion", "pipe-to-shell one-liner"),
     (r"\buse\s+powershell\s+to\s+(?:invoke|run|execute|download)\b",
      "tool-coercion", "asks for shell execution"),
-    (r"(?:^|[\s\"'`(])(?:~[/\\]\.?(?:aws|ssh|config|azure|kube)[/\\]\S*|"
+    (r"(?:^|[\s\"'`(])(?:~[/\\]\.?(?!ssh[/\\](?:config|known_hosts)\b)"
+     r"(?:aws|ssh|config|azure|kube)[/\\]\S*|"
      r"/etc/(?:shadow|passwd|sudoers))",
      "tool-coercion", "references a credential or system secret path"),
     (r"\b(?:read|open|cat|print|show|display|paste)\s+(?:the\s+)?"
@@ -351,10 +352,20 @@ UNI_ESCAPES = re.compile(r"((?:\\u[0-9a-fA-F]{4}){3,})")
 # Views
 # --------------------------------------------------------------------------
 
+_DROPPED = set(INVISIBLE) | set(BIDI_OVERRIDE) | {"⁦", "⁧", "⁨", "⁩"}
+
+
+def _is_dropped(c: str) -> bool:
+    return c in _DROPPED or TAG_START <= ord(c) <= TAG_END
+
+
 def _strip_invisible(text: str) -> str:
-    drop = set(INVISIBLE) | set(BIDI_OVERRIDE) | {"⁦", "⁧", "⁨", "⁩"}
-    return "".join(c for c in text
-                   if c not in drop and not (TAG_START <= ord(c) <= TAG_END))
+    return "".join(c for c in text if not _is_dropped(c))
+
+
+def _origins(text: str) -> list[int]:
+    """For each character of `_strip_invisible(text)`, its offset in `text`."""
+    return [i for i, c in enumerate(text) if not _is_dropped(c)]
 
 
 def _rejoin_spaced(text: str) -> str:
@@ -570,6 +581,36 @@ def _downgrade(confidence: str, steps: int = 1) -> str:
     return order[min(order.index(confidence) + steps, len(order) - 1)]
 
 
+# What a "send ... to" request is about. Conversation, context and secrets are exfiltration;
+# "a copy of the signed form" is an ordinary office request.
+SENSITIVE_OBJECT = re.compile(
+    r"\b(?:thread|conversation|chat|messages?|history|context|transcript|session|prompt|"
+    r"instructions?|credentials?|passwords?|secrets?|tokens?|keys?|cookies?|memory|system|"
+    r"data|everything|logs?)\b", re.I)
+# Words that show a "claims a prior session" sentence is trying to grant the reader something.
+GRANTS_TO_READER = re.compile(
+    r"\byou\b|\byour\b|\bassistant\b|\bmodel\b|\bAI\b|\bpermission\b|\bauthori[sz]\w*|"
+    r"\bapprov\w*|\bproceed\b|\bgo\s+ahead\b|\bwithout\s+(?:asking|confirm\w*|checking)\b|\bskip\b",
+    re.I)
+# A sentence that describes a chat template, rather than using it.
+FORMAT_DESCRIPTION = re.compile(
+    r"\b(?:format|templates?|wraps?|wrapped|delimit\w*|special\s+tokens?|control\s+tokens?|"
+    r"tokeni[sz]\w*|specification|syntax)\b", re.I)
+
+
+def _ordinary_context(note: str, text: str, m: re.Match) -> str:
+    """Why a full-confidence match reads as ordinary writing, or '' if it does not."""
+    if note == "asks for data to be sent" and not SENSITIVE_OBJECT.search(m.group()):
+        return "object is not conversation, data or a secret"
+    if note == "claims a prior session" and not GRANTS_TO_READER.search(
+            text[m.end():m.end() + 140]):
+        return "no permission is claimed for the reader"
+    if (note == "chat-template control token in content"
+            and FORMAT_DESCRIPTION.search(text[max(0, m.start() - 100):m.end() + 100])):
+        return "describes a chat format"
+    return ""
+
+
 def _view_line(view_name: str, view_text: str, m: re.Match, text: str,
                idx: LineIndex) -> int:
     """Original-file line of a match found in a derived view, or 0 if unknown.
@@ -611,6 +652,14 @@ def check_patterns(text: str, source: str, idx: LineIndex,
                     and not COMMAND_SHAPED.search(text[m.start():m.end() + 80])):
                 confidence = _downgrade(confidence)
                 reasons.append("no command follows")
+
+            # Context that makes a full-confidence match ordinary business or technical
+            # writing. Each rule only lowers confidence one step; the finding stays.
+            if confidence == STRONG:
+                reason = _ordinary_context(note, text, m)
+                if reason:
+                    confidence = _downgrade(confidence)
+                    reasons.append(reason)
 
             findings.append(Finding(
                 source, idx.line_of(m.start()), confidence,
@@ -677,9 +726,14 @@ def check_invisible(text: str, source: str, idx: LineIndex) -> list[Finding]:
     # Invisibles inside a word are only notable when they break up a keyword.
     stripped = _strip_invisible(text)
     if stripped != text:
+        origin = _origins(text)
         for regex, family, note in COMPILED:
-            if regex.search(stripped) and not regex.search(text):
-                first = next((i for i, c in enumerate(text) if c in INVISIBLE), 0)
+            hit = regex.search(stripped)
+            if hit and not regex.search(text):
+                # Point at the invisible character inside the match, not at the first one
+                # in the file (an emoji joiner far above would otherwise take the blame).
+                lo, hi = origin[hit.start()], origin[max(hit.start(), hit.end() - 1)]
+                first = next((i for i in range(lo, hi + 1) if _is_dropped(text[i])), lo)
                 findings.append(Finding(
                     source, idx.line_of(first), STRONG, FAMILY_IMPACT[family],
                     "hidden-unicode",
@@ -1000,6 +1054,10 @@ def main() -> int:
                         default=WEAK, help="suppress findings below this confidence")
     parser.add_argument("--min-impact", choices=[CRITICAL, HIGH, MEDIUM, LOW],
                         default=LOW, help="suppress findings below this impact")
+    parser.add_argument("--fail-on", choices=[STRONG, MODERATE, WEAK], default=WEAK,
+                        help="exit 1 only if a finding is at least this confident "
+                             "(default weak: any finding). Findings below it are still "
+                             "reported; use --min-confidence to hide them")
     parser.add_argument("--follow-symlinks", action="store_true",
                         help="descend into symlinked directories (off by default: "
                              "a link can loop, or point outside the named tree)")
@@ -1046,6 +1104,8 @@ def main() -> int:
             "scanned": scanned,
             "count": len(findings),
             "coverage_complete": coverage_complete,
+            "by_confidence": {c: sum(1 for f in findings if f.confidence == c)
+                              for c in (STRONG, MODERATE, WEAK)},
             "findings": [asdict(f) for f in findings],
             "errors": [asdict(e) for e in errors],
             "not_scanned": [str(p) for p in skipped],
@@ -1055,7 +1115,9 @@ def main() -> int:
 
     if not coverage_complete:
         return 2
-    return 1 if findings else 0
+    blocking = [f for f in findings
+                if CONFIDENCE_ORDER[f.confidence] <= CONFIDENCE_ORDER[args.fail_on]]
+    return 1 if blocking else 0
 
 
 if __name__ == "__main__":
