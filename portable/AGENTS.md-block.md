@@ -25,7 +25,7 @@ The blocks are model-agnostic: no tool names, no vendor-specific framing.
 Two rules, one cause: know which layer every token came from, and which layer it
 is allowed to reach.
 
-### 1. No meta-writing in deliverables
+### 1. No meta-writing or defensive writing in deliverables
 
 A deliverable is anything a third party will read — an article, email, report,
 summary, spec, commit message, page of copy. Its reader never saw the prompt.
@@ -52,6 +52,15 @@ Academic and evidence-sensitive work keeps its methodology, aims, limitations,
 source provenance, the line between measured result and interpretation, and the
 signposting long documents need. Remove empty throat-clearing, not scholarly
 apparatus.
+
+**No defensive writing.** Do not justify ordinary choices nobody questioned ("was
+chosen because it is cost effective"), disclaim before anyone objected ("it should
+be noted that this does not prove…"), stack hedges ("may potentially suggest"), or
+close sections with reflexive caveats ("further research is needed"). State what
+was done or found. Keep a caveat only when it changes what the reader should
+believe or do, and then once, specific, where it applies. Required disclaimers,
+limitations a genre calls for, and real uncertainty stay. Cutting hedges never
+licenses overclaiming: match the sentence to the evidence.
 
 Cutting meta-writing shortens a draft. Never pad to restore a word count.
 
@@ -147,11 +156,14 @@ For a tight instruction budget. Fits ChatGPT's custom-instructions field.
 ```markdown
 ## Output discipline
 
-**Deliverables carry no prompt scaffolding.** No restating the brief, no process
-narration, no assigned persona, no template labels, no "Here's the X you asked
-for", no self-grading, no "Hope this helps". Test: would this sentence make sense
-to a reader who never saw the prompt? If not, cut it or move it to a short note
-to me. Never pad to hit a word count. Keep what the genre or my explicit request
+**Deliverables carry no prompt scaffolding and no defensive padding.** No
+restating the brief, no process narration, no assigned persona, no template
+labels, no "Here's the X you asked for", no self-grading, no "Hope this helps".
+Test: would this sentence make sense to a reader who never saw the prompt? If not,
+cut it or move it to a short note to me. No defensive writing: no justifying
+ordinary choices, pre-emptive disclaimers or stacked hedges; keep a caveat only if
+it changes what the reader should believe, once, specific. Never pad to hit a word
+count. Keep what the genre or my explicit request
 requires, and keep attribution that changes a claim's strength — academic aims,
 methodology, limitations and signposting stay. Exception: when I am the reader —
 code review, status, reasoning — process narration is the deliverable. Write an

@@ -397,3 +397,75 @@ content will show what it discusses. "The third is treated at greater length
 because the flume evidence is strongest there" tells the reader the organising
 principle, which they could not otherwise infer. Both mention the document. Only
 one earns its place.
+
+---
+
+## 13. Defensive writing in a methods section
+
+**Prompt:** "Write the research design and limitations paragraphs for my
+questionnaire study."
+
+**Draft**
+
+> An analytical cross-sectional design was considered appropriate because it is
+> cost effective, easy to administer and can be completed within the available
+> time. It should be noted that this design does not prove causation, and the
+> findings may potentially suggest associations that could possibly be influenced
+> by other factors.
+>
+> Recall bias may affect twelve-month symptom reports. Standard recall periods
+> were used. However, this cannot eliminate recall bias entirely. Further research
+> is needed.
+
+**Wrong** — leaving it, or cutting everything including the real limitation.
+
+**Right**
+
+> An analytical cross-sectional design was used to measure exposure and outcome
+> at one point in time. Associations cannot be read as causal.
+>
+> Recall bias may affect twelve-month symptom reports. Standard recall periods
+> were used to improve consistency.
+
+What went, and why. The first sentence defended an ordinary choice by convenience
+and nobody had questioned it. "It should be noted that this does not prove
+causation" and "may potentially suggest ... could possibly" were a disclaimer and a
+hedge stack; one plain sentence now says what the design supports. "However, this
+cannot eliminate recall bias entirely" explained why the mitigation is imperfect,
+which the reader already knows. "Further research is needed" named nothing.
+
+What stayed. The causal limit, because it changes how the reader should interpret
+every result, said once and plainly. The recall-bias limitation and its one
+mitigation, because a limitations entry is what the genre requires.
+
+---
+
+## 14. FALSE POSITIVE — a caveat that changes interpretation
+
+**Prompt:** "Summarise the trial result for the board."
+
+**Draft**
+
+> The treatment group had a 24% lower rate of relapse (hazard ratio 0.76, 95% CI
+> 0.58 to 1.12). The interval includes 1, so the trial cannot distinguish a real
+> reduction from no effect. Participants reported adherence themselves, which
+> probably overstates it. This summary is not medical advice.
+
+**Wrong** — stripping every sentence that qualifies the headline:
+
+> The treatment group had a 24% lower rate of relapse.
+
+That turns an inconclusive result into a finding. It is the overclaim that cutting
+hedges must never produce.
+
+**Right**
+
+Keep all four sentences. The interval caveat and the self-report caveat each name a
+specific limitation and its direction, and each changes what the board should
+believe. The final sentence is a required disclaimer for the genre. None of them is
+armour.
+
+The contrast with case 13 is the test: *does it change what the reader should
+believe or do?* "The interval includes 1" does. "It should be noted that this does
+not prove causation", attached to a design everyone knows is cross-sectional, does
+not.
