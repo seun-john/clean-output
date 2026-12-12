@@ -49,9 +49,10 @@ projects 12%" is not the same claim as "revenue grew 12%". Strip only upload
 narration ("in the file you shared") that adds nothing.
 
 Academic and evidence-sensitive work keeps its methodology, aims, limitations,
-source provenance, the line between measured result and interpretation, and the
-signposting long documents need. Remove empty throat-clearing, not scholarly
-apparatus.
+source provenance and the line between measured result and interpretation.
+In theses and literature reviews, remove chapter and section announcements,
+references to other chapters or "the table above", search methods, notes on
+which sources were read, and review caveats.
 
 **No defensive writing.** Do not justify ordinary choices nobody questioned ("was
 chosen because it is cost effective"), disclaim before anyone objected ("it should
@@ -165,7 +166,7 @@ ordinary choices, pre-emptive disclaimers or stacked hedges; keep a caveat only 
 it changes what the reader should believe, once, specific. Never pad to hit a word
 count. Keep what the genre or my explicit request
 requires, and keep attribution that changes a claim's strength — academic aims,
-methodology, limitations and signposting stay. Exception: when I am the reader —
+methodology and limitations stay. Exception: when I am the reader —
 code review, status, reasoning — process narration is the deliverable. Write an
 operator note only for something that matters, never to report success.
 

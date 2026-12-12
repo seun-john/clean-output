@@ -525,6 +525,24 @@ def _auth_ok(headers, query: dict, secret: str | None) -> bool:
                for c in (bearer, custom, key))
 
 
+_KEY_IN_URL = re.compile(r"([?&]key=)[^&\s\"]*", re.IGNORECASE)
+
+
+def _redact(line: str) -> str:
+    """Hide a ?key= secret before a request line reaches the log, where
+    hosting dashboards keep it for anyone with log access to read."""
+    return _KEY_IN_URL.sub(r"\1[redacted]", line)
+
+
+def _secret_warning(secret: str | None) -> str | None:
+    if not secret:
+        return "no MCP_SHARED_SECRET set. The endpoint is unauthenticated."
+    if len(secret) < 16 or secret.lower() in {"changeme", "change-me", "secret", "password", "your-secret-here"}:
+        return ("MCP_SHARED_SECRET is short or a placeholder and is easy to guess. "
+                "Generate one with: python -c \"import secrets; print(secrets.token_hex(24))\"")
+    return None
+
+
 def serve_http(port: int, secret: str | None) -> int:
     import urllib.parse
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -534,7 +552,7 @@ def serve_http(port: int, secret: str | None) -> int:
         server_version = f"{SERVER_NAME}/{SERVER_VERSION}"
 
         def log_message(self, fmt: str, *args) -> None:        # to stderr, quietly
-            sys.stderr.write(f"[{SERVER_NAME}] {fmt % args}\n")
+            sys.stderr.write(f"[{SERVER_NAME}] {_redact(fmt % args)}\n")
 
         def _send(self, code: int, body: bytes, ctype: str) -> None:
             self.send_response(code)
@@ -651,10 +669,9 @@ def serve_http(port: int, secret: str | None) -> int:
                 self._send(200, body.encode("utf-8"), "application/json")
 
     httpd = ThreadingHTTPServer(("0.0.0.0", port), Handler)
-    if not secret:
-        sys.stderr.write(
-            f"[{SERVER_NAME}] WARNING: no MCP_SHARED_SECRET set. The endpoint "
-            f"is unauthenticated.\n")
+    warning = _secret_warning(secret)
+    if warning:
+        sys.stderr.write(f"[{SERVER_NAME}] WARNING: {warning}\n")
     sys.stderr.write(
         f"[{SERVER_NAME}] listening on http://0.0.0.0:{port} "
         f"(MCP endpoint: POST /mcp; tools: {', '.join(REMOTE_TOOL_NAMES)})\n")
