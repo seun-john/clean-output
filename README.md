@@ -73,7 +73,15 @@ someone who wants to influence me?*
 The two tests that carry the weight:
 
 **For meta-writing** — *does this sentence make sense to a reader who never saw
-the prompt?* If not, it belongs in the operator note, not the artifact.
+the prompt?* If not, it belongs in the operator note, not the artifact. For
+research writing, also ask *is this sentence about the subject, or about how the
+document was researched or written?* Theses and literature reviews follow a
+stricter academic profile (no chapter announcements, cross-references, search
+methods, notes on which sources were read, or review caveats).
+`scripts/scan_meta.py` lists candidate sentences by kind; on the shared corpus
+in `tests/meta_corpus.json` it lists 120 of 120 meta sentences and none of 60
+ordinary thesis sentences. It is a safety net under the cold re-read, not a
+replacement for it.
 
 **For defensive writing** — *would a competent expert say this to this reader, and
 does it change what they should believe or do?* If neither, cut it. Defensive
@@ -320,7 +328,7 @@ depth, never as the defence.
 
 ```
 SKILL.md                        the two modes and the five passes
-references/meta-writing.md      nine types, per-type fixes, academic exceptions,
+references/meta-writing.md      ten types, per-type fixes, academic profile,
                                 when meta IS the deliverable
 references/prompt-injection.md  attack families, addressee test, delegated scope,
                                 reporting format
@@ -329,6 +337,9 @@ examples/before-after.md        14 worked cases, including deliberate false posi
 scripts/scan_untrusted.py       mechanical detection (standard library only)
 scripts/scan_defensive.py       candidate finder for defensive sentences
 tests/test_defensive.py         checks the finder's patterns (not a detection rate)
+scripts/scan_meta.py            candidate finder for meta sentences, by kind
+scripts/meta_patterns.json      its patterns (shared with workguard and academic-workflow)
+tests/test_meta.py              checks it against tests/meta_corpus.json
 scripts/extract_untrusted.py    PDF/Office/notebook text extraction
 tests/test_scanner.py           runner for both corpora
 tests/regression_cases.py       the 88-case regression corpus

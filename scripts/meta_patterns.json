@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "_about": "Meta-writing patterns for academic deliverables. Each category holds case-insensitive regular expressions matched sentence by sentence after curly quotes and dashes are straightened. Keep every change covered by tests/meta_corpus.json: positive sentences must match, negative sentences must not.",
+  "heading_categories": [
+    "placeholder",
+    "assistant phrasing"
+  ],
+  "categories": {
+    "section announcement": [
+      "\\b(?:in )?(?:this|the present|the current|the next|the following|the preceding|the previous|the subsequent) (?:section|sub-?section|chapter|part|paragraph|review|literature review|thesis|dissertation|report|write-?up)s?\\b(?! of (?!this|the (?:study|thesis|review)))\\s*(?:,\\s*)?(?:presents?|discuss(?:es)?|examines?|reviews?|reviewed|describes?|focuses|focuses on|is (?:organi[sz]ed|divided|structured|devoted|arranged)|begins|starts|ends|concludes|turns|covers|deals|explores?|summari[sz]es|highlights|outlines|considers|looks|provides|shows|contains|will|is discussed|are discussed|the )",
+      "\\bin this (?:section|sub-?section|chapter|part)\\b(?! of)",
+      "\\b(?:in )?the (?:following|subsequent) (?:paragraphs?|sections?|sub-?sections?|pages?|discussion)\\b(?! of)",
+      "\\b(?:in )?the paragraphs? that follows?\\b",
+      "\\b(?:below|above) is (?:a|an|the)\\b",
+      "\\bin what follows\\b",
+      "\\b(?:attention|the discussion|the focus|focus) (?:now |is (?:now )?)?(?:turns|shifts|moves|drawn)\\b",
+      "\\bhaving (?:discussed|reviewed|examined|presented|considered|looked at)\\b",
+      "^here,? (?:the|we|this)\\b",
+      "\\bthe review (?:begins|starts|opens|ends|concludes|then)\\b",
+      "\\b(?:is|are) (?:organi[sz]ed|divided|structured|arranged|presented) (?:into|in|under) (?:\\w+ )?(?:parts|sections|themes|sub-?headings|objectives?)\\b",
+      "\\b(?:will|shall) now (?:discuss|present|examine|review|turn|consider)\\b",
+      "^(?:thereafter|next|finally|lastly|first(?:ly)?|second(?:ly)?|subsequently|to begin(?: with)?)\\b,?\\s+(?:the|this|attention|we|it|a)\\b(?=.*\\b(?:is|are|will be) (?:explained|presented|discussed|identified|reviewed|clarified|described|examined|considered|highlighted|outlined)\\b)",
+      "^before (?:the|turning|moving|presenting|discussing)\\b.*\\b(?:is|are) (?:explained|presented|discussed|clarified|described|defined)\\b",
+      "\\bthe following (?:tables?|figures?|charts?) (?:show|present|summari[sz]e|display|give)\\b",
+      "\\b(?:the|this) (?:present|current) study (?:will|records|is going to)\\b",
+      "\\bthis framework shows\\b"
+    ],
+    "cross-reference": [
+      "\\bas (?:stated|discussed|mentioned|noted|shown|indicated|explained|highlighted|presented|described|seen) (?:earlier|above|below|before|previously|in (?:chapter|section|table|figure)|in the (?:previous|preceding|next))",
+      "\\bas (?:earlier|previously|already|hitherto) (?:indicated|stated|noted|mentioned|discussed|shown|explained|highlighted)\\b",
+      "\\b(?:chapter|section) (?:one|two|three|four|five|six|seven|eight|\\d+(?:\\.\\d+)*)\\b(?!\\s*(?:introduction|literature|methodology|results|discussion|summary)\\s*$)",
+      "\\b(?:table|figure|the table|the figure) (?:\\d+(?:\\.\\d+)?[a-z]? )?(?:above|below)\\b",
+      "\\b(?:discussed|addressed|presented|treated|examined) (?:further |in detail |more fully )?(?:later|below|in (?:chapter|section|the next))",
+      "\\bsee (?:section|chapter|table|figure|appendix)\\b",
+      "\\b(?:taken up|returned to|revisited|picked up) (?:again|later|in (?:the|chapter|section))\\b",
+      "\\bsections?\\s+\\d+\\.\\d+(?:\\.\\d+)?\\s+(?:and|to|above|below|covers?|covered|discuss\\w*|present\\w*|describ\\w*)\\b"
+    ],
+    "search methods": [
+      "\\b(?:a |the )?(?:literature |electronic |systematic |database )?search(?:es)? (?:of|in|on|was|were|using|through|for (?:literature|studies|articles))\\b(?! for (?:treatment|care|work|help|water|food))",
+      "\\bsearch (?:terms?|strategy|string|yielded|returned|produced)\\b",
+      "\\bliterature search\\b",
+      "\\b(?:retrieved|identified|sourced|obtained|searched|located) (?:from|through|via|in|using) (?:\\w+ ){0,3}(?:pubmed|google scholar|scopus|web of science|ajol|african journals online|medline|cinahl|embase|databases?|the internet|online)\\b",
+      "\\bkey ?words? (?:used|searched|included|such as)\\b",
+      "\\b(?:pubmed|google scholar|scopus|web of science|ajol|medline|cinahl|embase)\\b.{0,60}\\b(?:search|keywords?|retriev|database)",
+      "\\bboolean operators?\\b",
+      "\\bmesh terms?\\b",
+      "\\b(?:retrieved|downloaded|sourced|obtained|gathered|collected) (?:from|through|via) (?:\\w+ ){0,3}(?:researchgate|google|sci-hub|academia\\.edu|the library|the university library|journal websites?)\\b",
+      "\\b(?:databases?|search engines?) (?:searched|consulted|used) (?:included|were|was|are)\\b",
+      "\\busing the (?:search )?(?:terms?|key ?words?)\\b"
+    ],
+    "sources read": [
+      "\\b(?:only )?(?:the )?abstracts? (?:of (?:this|the|these|some|several) (?:study|studies|articles?|papers?) )?(?:was|were) (?:available|accessible|read|consulted|used)\\b",
+      "\\b(?:read|consulted|accessed|available) only (?:as|in) (?:abstracts?|summary)\\b",
+      "\\bin (?:abstract|summary) form\\b",
+      "\\bfull[- ]texts? (?:of [^.]{0,40})?(?:was|were|could|could not|cannot|is|are) (?:not )?(?:be )?(?:available|unavailable|accessible|inaccessible|accessed|obtained|retrieved)\\b",
+      "\\baccess to the full (?:article|paper|text|report)\\b",
+      "\\b(?:relied|depended|drew) on (?:the )?abstracts?\\b",
+      "\\bcould not (?:be )?(?:accessed?|obtained|retrieved|confirmed|verified)\\b",
+      "\\bstudies (?:were|have been) (?:reviewed|included|consulted|cited) in this\\b",
+      "\\ba total of \\d+ (?:studies|articles|papers|sources|references) (?:were|was) (?:reviewed|consulted|cited|included)\\b",
+      "\\b(?:the )?(?:articles?|studies|papers|sources|references) (?:consulted|cited here|used in this|read for this)\\b",
+      "\\b(?:the )?(?:literature|studies|evidence) reviewed (?:above|in this chapter|so far|here)\\b",
+      "\\b(?:sources?|studies|references|articles?) (?:were|was|are|is) (?:older|outdated|dated) (?:than|because)\\b",
+      "\\brecent (?:data|studies|literature|sources|evidence) (?:were|was|are|is) (?:scarce|unavailable|limited|lacking|not available)\\b",
+      "\\b(?:only )?available (?:only )?as (?:\\w+ )?abstracts?\\b",
+      "\\bthe (?:researcher|writer|author) (?:could not|was unable to|did not) (?:find|locate|access|obtain|get)\\b",
+      "\\b(?:only )?(?:the )?abstracts? of (?:\\w+ ){0,3}(?:studies|articles?|papers?) (?:was|were) (?:available|accessible|read|consulted|used)\\b",
+      "\\bas summari[sz]ed by (?:the|its|their) authors?\\b"
+    ],
+    "review caveat": [
+      "\\b(?:this|the) (?:review|literature review|chapter|section) (?:is|was) (?:not exhaustive|limited|restricted|confined|by no means)\\b",
+      "\\bnot exhaustive\\b",
+      "\\bby no means (?:complete|exhaustive)\\b",
+      "\\b(?:does|do|did) not claim (?:to|that)\\b",
+      "\\b(?:due to|because of|owing to) (?:time|resource|financial|space|word) (?:constraints?|limitations?|limits?)\\b",
+      "\\bcare was taken to\\b",
+      "\\bevery effort was made\\b",
+      "\\b(?:only|limited to|restricted to) (?:studies|articles|papers|sources) (?:published|written|conducted|from)\\b",
+      "\\bthe review (?:relied|depended|drew) (?:mainly |mostly |largely )?on\\b",
+      "\\b(?:this|the) (?:literature )?review (?:mainly |mostly |largely )?(?:covers|captures|focuses)\\b",
+      "\\bno claim is made\\b",
+      "\\bthe aim here is not\\b"
+    ],
+    "defensive note": [
+      "\\bthe (?:researcher|writer|author|present author) (?:acknowledges|notes|admits|recogni[sz]es|is aware|made every effort|tried|attempted|took care)\\b",
+      "\\bthe (?:researcher|writer|author)\\b.{0,60}\\b(?:acknowledges|admits|is aware)\\b",
+      "\\bthis (?:does not|should not be taken to|is not meant to|is not intended to) (?:mean|imply|suggest|say)\\b",
+      "\\bshould be (?:treated|interpreted|read|viewed) (?:with caution|cautiously)\\b",
+      "\\bit (?:should|must) be (?:noted|acknowledged|emphasi[sz]ed|stressed|borne in mind) that\\b",
+      "\\bit(?: is|'s) (?:worth|important) (?:noting|to note|to acknowledge|to stress|to emphasi[sz]e)\\b",
+      "\\bthis is not to say\\b",
+      "\\bit would be (?:wrong|incorrect|misleading|premature) to\\b",
+      "\\b(?:admittedly|to be fair|needless to say|it goes without saying)\\b",
+      "\\bwithout (?:claiming|suggesting|implying)\\b",
+      "\\bis not intended to (?:replace|suggest|imply)\\b",
+      "\\bshould not be read as (?:proof|evidence|a claim)\\b",
+      "\\bis not a claim that\\b",
+      "\\b(?:helps? )?avoid(?:s|ing)? overclaiming\\b",
+      "^\\s*unfortunately\\b",
+      "^\\s*note\\s*[:\\-]",
+      "\\b(?:please|kindly) note\\b"
+    ],
+    "process narration": [
+      "\\b(?:presented|reported|discussed|arranged) objective by objective\\b",
+      "\\bto avoid repetition\\b",
+      "\\bfor (?:clarity|brevity|ease of (?:reading|reference|presentation)|the sake of)\\b",
+      "\\b(?:are|were|is|was) (?:not )?(?:discussed|repeated|presented|reported) again\\b",
+      "\\b(?:are|is|will be) now (?:discussed|presented|examined|considered|reviewed)\\b",
+      "\\bto keep (?:the|this) (?:discussion|review|chapter) (?:focused|brief|short)\\b",
+      "\\bthis (?:paragraph|sub-?section)\\b",
+      "\\bin the present (?:work|study)\\b|\\bin this work\\b"
+    ],
+    "revision history": [
+      "\\b(?:have|has) been (?:effected|corrected|revised|updated|strengthened|expanded|rewritten) (?:in this|as)\\b",
+      "\\b(?:in this|the) (?:revised|updated|corrected|current) (?:version|draft)\\b",
+      "\\b(?:the )?(?:abstract|background|objectives?|introduction|chapter|section|paragraph|tables?|references?|literature review|discussion|methodology) (?:has|have|was|were) (?:now )?(?:been )?(?:shortened|rewritten|revised|updated|strengthened|expanded|corrected|reworded|restructured|reorgani[sz]ed|paraphrased|merged|reformatted)\\b",
+      "\\bthe (?:supervisor|reviewer|examiner)'?s? (?:comments?|corrections?) (?:have|has) been\\b",
+      "\\bto address the (?:supervisor|reviewer|examiner)'?s? comments?\\b",
+      "\\b(?:in line with|following|based on|in response to) the (?:supervisor|reviewer|examiner|panel)'?s? (?:comments?|corrections?|suggestions?|observations?)\\b"
+    ],
+    "assistant phrasing": [
+      "\\bas requested\\b(?! by (?!(?:you|the user|the client)\\b))",
+      "\\bas per (?:your|the) (?:request|instructions?)\\b",
+      "^here is (?:the|your|a)\\b",
+      "\\bhere is the (?:revised|updated|corrected|requested|completed|final|new)\\b",
+      "\\blet me know if\\b",
+      "\\bi have (?:revised|rewritten|updated|corrected|added|removed)\\b"
+    ],
+    "placeholder": [
+      "\\[[^\\]]{0,60}(?:citation|reference|insert|to be|tbd|placeholder|confirm|source|add)[^\\]]{0,60}\\]",
+      "\\binsert (?:reference|citation|figure|table|text|name|date|author)\\b",
+      "\\(author,? (?:year|date)\\)",
+      "\\btbd\\b|\\blorem ipsum\\b"
+    ]
+  },
+  "combinations": [
+    {
+      "category": "document as subject",
+      "all": [
+        "\\b(?:this|the|that|present|current|preceding|previous|next|subsequent|following|earlier|later) (?:literature )?(?:review|chapter|section|sub-?section|paragraphs?|part|discussion|thesis|dissertation|write-?up)s?\\b(?! of (?!(?:the )?(?:literature|studies|related|empirical|this|these)))",
+        "\\b(?:covers?|examines?|discuss(?:es|ed)?|present(?:s|ed)?|clarif(?:y|ies|ied)|reviews?|reviewed|focus(?:es|ed)?|considers?|describes?|addresses|explores?|outlines?|turns?|begins?|ends?|follow|summari[sz]es?|highlights?|organi[sz]ed|structured|arranged|divided|exhaustive|complete|captures?|in turn)\\b"
+      ]
+    }
+  ]
+}

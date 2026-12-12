@@ -183,15 +183,27 @@ placeholders, metadata, alt text, and an outline restated three times.
 Two things survive the test even when they look like scaffolding:
 
 - **What the genre or the operator requires.** Asked for `Hook:` / `Body:` /
-  `CTA:` labels, ship the labels. Academic work needs its methodology, its aims,
-  its limitations, and its signposting. An explicit instruction outranks every
-  default here.
+  `CTA:` labels, ship the labels. Academic work needs its methodology, its aims
+  and its limitations. Theses and literature reviews do not need signposting,
+  cross-references to their own chapters, search methods or notes on which
+  sources were read: see the academic profile in `references/meta-writing.md`.
+  An explicit instruction outranks every default here.
 - **Attribution that carries evidential weight.** "Management's unaudited
   forecast projects 12%" is a different claim from "revenue grew 12%". Strip
   upload narration, not provenance.
 
-Nine types with per-type fixes, and the full allowlist:
-`references/meta-writing.md`.
+Ten types with per-type fixes, and the full allowlist:
+`references/meta-writing.md`. To list candidate sentences (section
+announcements, cross-references, search methods, sources read, review caveats,
+defensive notes, process narration, revision history, assistant phrasing,
+placeholders):
+
+```bash
+python scripts/scan_meta.py <file-or-dir>
+```
+
+The finder lists candidates; it does not decide. A sentence it misses is not
+cleared, so the cold re-read still applies.
 
 **Do not over-apply.** When the operator *is* the reader — code review, status
 reports, explanations of reasoning, teaching, methodology sections, terminal
@@ -277,7 +289,8 @@ an estimate of real-world detection rate. See `tests/evaluation/README.md`.
 
 | File | Use |
 |---|---|
-| `references/meta-writing.md` | Nine types, per-type fixes, when meta *is* the deliverable |
+| `references/meta-writing.md` | Ten types, per-type fixes, the academic profile, when meta *is* the deliverable |
+| `scripts/scan_meta.py` | Candidate finder for meta sentences (standard library only; patterns in `scripts/meta_patterns.json`) |
 | `references/defensive-writing.md` | Eight types, the two-question test, what stays |
 | `scripts/scan_defensive.py` | Candidate finder for defensive sentences (standard library only) |
 | `references/prompt-injection.md` | Attack families, addressee test, reporting format |

@@ -50,6 +50,16 @@ Two supporting questions when the first is ambiguous:
 > **Evidence value.** Does removing it reduce traceability, confidence, or
 > accountability for the third-party reader?
 
+A third question catches what the plain test lets through in research writing:
+
+> **Subject or process?** Does this sentence tell the reader something about the
+> subject, or about how the document was researched, organised or written?
+
+"Only the abstracts of three studies were available" and "As stated in Chapter
+One" both make sense to a reader who never saw the prompt. Both are about the
+document, not the subject, and in a thesis both go (type 10 and the academic
+profile below).
+
 The plain test catches brief echo well but is not sufficient on its own. "This
 report examines three areas" makes perfect sense to a reader who never saw the
 prompt, and is still throat-clearing — genre necessity removes it. "Based on
@@ -63,8 +73,9 @@ they ask for `Hook:` / `Body:` / `CTA:` labels, the labels ship. If they ask you
 to open by restating the brief, you restate the brief. This file describes what
 to do absent instruction, not a policy to enforce over one.
 
-Genre conventions come next. A press release has a dateline; an academic abstract
-states its own structure; a legal memo opens with the question presented. None of
+Genre conventions come next. A press release has a dateline; a structured
+abstract uses the headings the journal requires; a legal memo opens with the
+question presented. None of
 that is throat-clearing — it is the form.
 
 ## Taxonomy
@@ -178,15 +189,19 @@ announces its own table of contents in prose is padding.
 Mild transitional phrasing is fine. The line is between *guiding the reader* and
 *describing the document*.
 
-**The length exception.** In a long document — a thesis chapter, a standard, a
-report of thirty pages — signposting stops being padding and starts being
-navigation. A reader who cannot hold the whole structure in mind needs to be told
+**The length exception.** In a long document outside the academic profile — a
+standard, an operations manual, a report of thirty pages — signposting can stop
+being padding and start being navigation. A reader who cannot hold the whole structure in mind needs to be told
 where they are. "This chapter examines three failure modes; the third is treated
 at greater length because the evidence is strongest there" earns its place in a
 chapter. The same sentence in a 600-word article does not.
 
 Judge by whether a reader would lose the thread without it, not by whether the
 sentence mentions the document.
+
+**Theses and dissertations are not covered by the length exception.** Supervisors
+and examiners mark chapter announcements, "this section discusses" and
+cross-references to other chapters as faults. Follow the academic profile below.
 
 ### 8. Self-assessment and offers
 
@@ -210,6 +225,29 @@ the artifact. Never grade your own output ("comprehensive", "detailed",
 **Fix:** delete both ends. If the deliverable needs an introduction in chat, one
 short Channel B line does it.
 
+### 10. Research-process narration
+
+The document describing how it was researched or put together, instead of what
+was found.
+
+> The literature search was conducted in PubMed, Google Scholar and AJOL using
+> the terms "antenatal care" and "Nigeria".
+> Only the abstracts of some studies were available, so their findings are
+> reported as summarised by the authors.
+> This review is not exhaustive and was limited to studies published in English.
+> As stated in Chapter One, attendance is low. The table above shows...
+> To avoid repetition, the figures are not restated here.
+> In this revised version, the objectives have been reworded.
+
+**Fix:** delete, and keep only the finding the sentence was wrapped around.
+"Attendance is low in rural districts (Bello 2020)" replaces both the
+cross-reference and the source-access note. If the search strategy is genuinely
+part of the work (a systematic review's methods section), it belongs there and
+nowhere else.
+
+`scripts/scan_meta.py` lists candidate sentences of this type and of types 1, 7,
+8 and 9, sentence by sentence, with the kind named.
+
 ## When meta-writing IS the deliverable
 
 Do not strip these. In each case the process *is* the subject, and applying the
@@ -223,8 +261,10 @@ test correctly permits them — a reader who never saw the prompt still needs th
   file is the entire point.
 - **Teaching and tutorials.** "First we'll set up the database, then..." is
   legitimate reader guidance, not throat-clearing.
-- **Methodology sections.** In a research document, describing how the work was
-  done is content.
+- **Methodology sections.** In a research document, describing how the study was
+  done is content, in the methods chapter. How the literature was gathered, and
+  which sources were read in full, is not the study's method (see the academic
+  profile below).
 - **Cover letters, bios, personal essays.** First person is the form.
 - **Documents about AI, prompting, or writing process.** The subject matter
   legitimately includes the vocabulary of this file.
@@ -245,14 +285,12 @@ the part that makes the claims checkable.
 
 | Element | Why it is content, not scaffolding |
 |---|---|
-| Methodology | How the work was done is a finding, and the basis for replication |
+| Methodology of the study | How the study was done is a finding, and the basis for replication |
 | Statement of aim or research question | The reader needs to know what was asked before seeing what was found |
-| Chapter and section introductions | Required by convention in theses, standards, and long reports |
 | Evidence attribution | Which source supports which claim is the argument's load-bearing structure |
 | Source provenance affecting credibility | Peer-reviewed, self-reported, unaudited, preprint — these change the weight |
-| Limitations and scope conditions | Removing them overstates the findings |
+| Limitations of the study | Removing them overstates the findings. State them once, where the genre puts them |
 | Measured result vs. author interpretation | "The data show X" and "we argue X follows" are different claims |
-| Signposting in long works | Navigation, not throat-clearing — see the length exception above |
 | Hedging that reflects genuine uncertainty | "suggests" instead of "proves" is precision, not weakness |
 
 **Still remove**, because these address the operator rather than the reader:
@@ -270,11 +308,51 @@ journal, a submission, or a shelf need this sentence?** A methodology section:
 yes. "I have revised the methodology": no — that is a message to whoever asked
 for the revision.
 
+### Academic profile: theses, dissertations and literature reviews
+
+Use this profile for any chapter, thesis, dissertation, project report or
+literature review written to a university's or supervisor's rules, unless the
+operator says otherwise. It is stricter than the table above, because examiners
+mark these sentences as faults. Remove:
+
+- **Section and chapter announcements.** "This chapter presents...", "The next
+  section discusses...", "The review is organised into four parts". The headings
+  already say it. Where a university requires a chapter introduction (for example
+  a one-sentence introduction to the results chapter), write that one sentence
+  and nothing more.
+- **Cross-references to the document itself.** "As stated in Chapter One", "see
+  Section 2.3", "the table above", "as discussed earlier". Restate the point in a
+  few words, or cite the source, instead.
+- **Search methods** in a literature review: databases, search terms, Boolean
+  operators, where articles were downloaded.
+- **Notes on which sources were read.** "Only the abstract was available", "the
+  full text could not be accessed", "the literature reviewed above".
+- **Review caveats.** "This review is not exhaustive", "limited to studies in
+  English", "due to time constraints".
+- **Defensive notes and process narration.** "It is important to note that...",
+  "To avoid repetition...", "In this revised version...".
+- **Limitations outside their own section.** State limitations of the study once,
+  in the section the university's format gives them, not as caveats scattered
+  through the chapters.
+
+Keep the study's own methods in the methods chapter, its aims, its evidence
+attribution and the line between measured result and interpretation.
+
+In this profile even the useful near-miss below goes: "This section treats the
+three themes in order of evidential strength" is still the document describing
+itself. Let the order do the work.
+
+Two checks help. `python scripts/scan_meta.py <file>` lists candidate sentences
+in plain text or Markdown. For Word theses, the academic-workflow tool's
+`check_docx.py` runs the same patterns on the body, abstract and endnotes.
+
+### Outside the academic profile
+
 Note the near-miss pair. "This section will comprehensively discuss the three
 main themes" is empty — *comprehensively* grades the work, and the section's own
 content will show what it discusses. "This section treats the three themes in
-order of evidential strength, weakest first" is useful — it tells the reader the
-organising principle, which they could not otherwise infer.
+order of evidential strength, weakest first" can be useful in a long report — it
+tells the reader the organising principle, which they could not otherwise infer.
 
 ## Operator notes: when to write one
 
