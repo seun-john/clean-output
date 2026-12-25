@@ -59,6 +59,26 @@ def test_clean_sentences_are_quiet():
         assert not scan.scan_text(sentence), f"unexpected candidate: {sentence}"
 
 
+THESIS_DEFENSIVE = [
+    "The researcher acknowledges that the sample may not represent all pregnant women in Oyo State.",
+    "This does not mean that the findings apply to all Nigerian women.",
+    "No claim is made here that attendance caused the fall.",
+    "The aim here is not to criticise health workers.",
+    "Care was taken to include only peer-reviewed sources.",
+]
+
+
+def test_thesis_defensive_sentences_are_listed():
+    # these passed before December 2026
+    for sentence in THESIS_DEFENSIVE:
+        assert scan.scan_text(sentence), f"not listed: {sentence}"
+
+
+def test_curly_apostrophes_do_not_hide_a_match():
+    assert scan.scan_text("I\u2019m not a lawyer, but the clause looks standard.")
+    assert scan.scan_text("It\u2019s worth noting that attendance fell.")
+
+
 def test_hedge_stack_by_paragraph():
     text = "The effect may be small. It might reflect bias, and it could change, perhaps with a larger sample."
     assert any(f["type"] == 3 and "hedging words" in f["match"] for f in scan.scan_text(text))

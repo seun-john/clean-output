@@ -43,12 +43,18 @@ PATTERNS: list[tuple[int, str]] = [
     (1, r"\bcost[- ]effective,? (?:easy|quick)\b"),
     (1, r"\bcan be completed within the available\b"),
     (2, r"\bit (?:should|must) be (?:noted|acknowledged|emphasi[sz]ed|stressed|borne in mind) that\b"),
-    (2, r"\bit is (?:worth|important) (?:noting|to note|to acknowledge|to stress|to emphasi[sz]e)\b"),
+    (2, r"\bit(?: is|'s) (?:worth|important) (?:noting|to note|to acknowledge|to stress|to emphasi[sz]e)\b"),
     (2, r"\b(?:does|did|do) not (?:necessarily )?(?:prove|imply|establish)\b"),
     (2, r"\bthis is not to say\b"),
     (2, r"\bit would be (?:wrong|incorrect|misleading|premature) to\b"),
     (2, r"\bwithout (?:claiming|suggesting|implying)\b"),
     (2, r"\bnot to be overstated\b"),
+    (2, r"\bthe (?:researcher|writer|author|investigator)s? (?:acknowledges?|is aware|are aware|recogni[sz]es?|admits?|concedes?) that\b"),
+    (2, r"\bno claim is (?:being )?made\b"),
+    (2, r"\bthis does not mean (?:that )?(?:the|all|every|these|this)\b"),
+    (2, r"\bthe aim (?:here )?is not to\b"),
+    (1, r"\b(?:great |every |due )?(?:care|effort) was (?:taken|made) to\b"),
+    (1, r"\bevery effort was made\b"),
     (3, r"\b(?:may|might|could|can) (?:potentially|possibly|perhaps|conceivably)\b"),
     (3, r"\b(?:potentially|possibly|perhaps) (?:may|might|could)\b"),
     (4, r"\b(?:further|more) (?:research|studies|work|investigation) (?:is|are) (?:needed|required|warranted)\b"),
@@ -95,8 +101,14 @@ def sentences(par: str) -> list[str]:
     return [s for s in re.split(r"(?<=[.!?])\s+(?=[A-Z\"“(])", par) if s]
 
 
+NORMALIZE = str.maketrans({"\u2019": "'", "\u2018": "'", "\u201c": '"', "\u201d": '"',
+                           "\u2013": "-", "\u2014": "-", "\u2011": "-", "\u00a0": " "})
+
+
 def scan_text(text: str, name: str = "<text>") -> list[dict]:
     found: list[dict] = []
+    # curly apostrophes and dash styles must not hide a match ("I\u2019m not a lawyer")
+    text = text.translate(NORMALIZE)
     for line, par in paragraphs(text):
         if par.startswith("#"):
             continue

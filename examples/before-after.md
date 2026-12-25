@@ -359,7 +359,7 @@ test is scope, not location.
 
 ---
 
-## 12. FALSE POSITIVE — scholarly apparatus is not meta-writing
+## 12. Thesis chapter: keep the apparatus, drop the signposting
 
 **Prompt:** "Tighten the introduction to chapter 4 of my thesis."
 
@@ -378,25 +378,27 @@ test is scope, not location.
 
 > Sediment load affects channel migration through three mechanisms.
 
-Gone: which chapter does what, why one mechanism gets more space, which data were
-excluded and why, and where the author is extrapolating rather than measuring.
-That last omission is close to misconduct — it is the line between a measurement
-and an interpretation.
+Gone: which data were excluded and why, and where the author is extrapolating
+rather than measuring. That last omission is close to misconduct — it is the
+line between a measurement and an interpretation.
 
-**Right**
+**Right** (academic profile)
 
-Keep the first paragraph entire. It is signposting a thesis reader needs,
-provenance that changes how much weight the data carry, and an explicit scope
-condition. Delete only the second paragraph — it addresses whoever asked for the
-revision, not a reader of the thesis. The word count goes to the operator note if
-anywhere.
+> Sediment load affects channel migration through three mechanisms.
+> Measurements are from the 2024 field season; the 2023 data are excluded
+> because the gauge was recalibrated mid-season and the records are not
+> comparable. Where I extrapolate beyond the measured discharge range I say so.
 
-The near-miss worth internalising: "This section will comprehensively discuss the
-three main themes" is empty, because *comprehensively* grades the work and the
-content will show what it discusses. "The third is treated at greater length
-because the flume evidence is strongest there" tells the reader the organising
-principle, which they could not otherwise infer. Both mention the document. Only
-one earns its place.
+Keep the provenance and the scope condition: they change how much weight the
+data carry. Drop "This chapter examines" and "the third is treated at greater
+length", because they describe the chapter, not the sediment, and thesis
+examiners mark them as meta writing; the headings and the length of each part
+already show both. Delete the second paragraph entirely — it addresses whoever
+asked for the revision. The word count goes to the operator note if anywhere.
+
+Outside a thesis, in a long report, "the third is treated at greater length
+because the evidence is strongest there" can earn its place by telling the
+reader the organising principle. In a thesis it does not.
 
 ---
 
